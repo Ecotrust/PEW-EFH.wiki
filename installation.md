@@ -26,13 +26,38 @@
 ## Independent Server Setup
 * install:
   * git
-  * pip
+  * python-dev
+  * python-pip
+  * python-virtualenv
+  * postgresql-9.3
+  * postgresql-9.3-postgis-2.1
+  * postgresql-server-dev-9.3  (?? - or libpq-dev)
   * ...
-* Check out the code
+* Check out the code into /usr/local/apps/
 * Create and update mp/settings_local.py
+  * SECRET_KEY = [something new]
+  * DATABASES 
+    * 'NAME': 'efh'
+    * 'USER': 'efhdbuser'           <- create in following step
+    * 'HOST': 'localhost'
+    * 'PASSWORD': 'efhdbpassword' <- create in following step
   * MEDIA_ROOT = '/home/vagrant/marine-planner/media' 
   * MEDIA_URL = '/media/'
   * SOCKET_URL = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
-  * ADMIN_MEDIA_PATH = '/usr/lib/python2.7/site-packages/django/contrib/admin/static/admin/'
+  * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/python2.7/site-packages/django/contrib/admin/static/admin/'
+* Recreate steps in scripts/vagrant_provision.sh
+  * PROJECT_NAME="PEW-EFH"
+  * PROJECT_DIR=/usr/local/apps/PEW-EFH/mp
+  * VIRTUALENV_DIR=/usr/local/apps/PEW-EFH/pew-env
+  * APP_DB_NAME="efh"
+  * check `CREATE DATABASE` and `\connect` values (should be `$APP_DB_NAME`)
+  * all 'su - vagrant' instances are replaced with 'bash'
+  * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
+  * USER="ubuntu"
+
+`sudo su postgres`
+`createuser -P efhdbuser` <- from settings above, same with pw
+`exit`
+`sudo ./provision.sh`  <- whatever you named your provisioning script
