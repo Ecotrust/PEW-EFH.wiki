@@ -31,7 +31,7 @@
   * python-virtualenv
   * postgresql-9.3
   * postgresql-9.3-postgis-2.1
-  * postgresql-server-dev-9.3  (?? - or libpq-dev)
+  * postgresql-server-dev-9.3
   * ...
 * Check out the code into /usr/local/apps/
 * Create and update mp/settings_local.py
@@ -58,6 +58,17 @@
   * USER="ubuntu"
 
 `sudo su postgres`
+
 `createuser -P efhdbuser` <- from settings above, same with pw
+
 `exit`
+
 `sudo ./provision.sh`  <- whatever you named your provisioning script
+
+`sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/layer-data.json`
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
