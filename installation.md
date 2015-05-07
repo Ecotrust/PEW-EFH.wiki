@@ -72,3 +72,10 @@
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
 
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
+
+Get the SQL file created in the first steps of [this process](https://github.com/point97/marine-planner/blob/ofr/docs/Updating_for_new_grid.md#create-a-sql-file-and-load-new-gridcell-data) and put it somewhere handy.
+
+Following along, use these variations on those steps to load the data:
+
+`psql -U postgres -d efh -f /usr/local/apps/PEW-EFH/data/PEW_5nm_PUG.sql` <-replace file and path with your own
+
