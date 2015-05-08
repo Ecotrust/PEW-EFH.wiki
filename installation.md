@@ -32,7 +32,7 @@
   * postgresql-9.3
   * postgresql-9.3-postgis-2.1
   * postgresql-server-dev-9.3
-  * ...
+
 * Check out the code into /usr/local/apps/
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
@@ -63,7 +63,15 @@
 
 `exit`
 
-`sudo ./provision.sh`  <- whatever you named your provisioning script
+Add db user to pg_hba.conf:
+* `vim /etc/postgresql/9.3/main/pg_hba.conf`
+* add lines:
+  * `host    username   dbname    127.0.0.1/32  trust`   
+  * `host    username   dbname    ::1/128       trust`
+* save and close
+* restart postgres: `sudo service postgresql restart`
+
+`/usr/local/apps/PEW-efh/scripts/provision.sh`  <- whatever you named your provisioning script
 
 `sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
 
@@ -78,4 +86,21 @@ Get the SQL file created in the first steps of [this process](https://github.com
 Following along, use these variations on those steps to load the data:
 
 `psql -U postgres -d efh -f /usr/local/apps/PEW-EFH/data/PEW_5nm_PUG.sql` <-replace file and path with your own
+
+`dj install_media`
+
+use `djrun` to test that things are working as expected
+
+## Installing on NGINX/uWSGI
+
+From inside your virualenv:
+* `sudo apt-get install libpcre3 libpcre3-dev`
+* `apt-get install uwsgi uwsgi-plugin-python`
+
+* `pip install uwsgi`
+* test uwsgi install with `uwsgi --http :8000 --wsgi-file /usr/local/apps/PEW-EFH/mp/wsgi.py`
+* `sudo apt-get install nginx`
+* `sudo /etc/init.d/nginx start`
+* create nginx conf
+* add record to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
 
