@@ -105,4 +105,6 @@ From inside your virualenv:
 * `sudo service nginx (re)start`
 * copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
 * `sudo chmod 777 /usr/local/apps/PEW-EFH/mp/logs/main.log` <- TODO: make this not necessary
+* `sudo reboot 0`
+* In a few minutes, test your URL in a browser to see that everything came up as expected
 
