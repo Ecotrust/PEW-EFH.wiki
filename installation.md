@@ -96,11 +96,13 @@ use `djrun` to test that things are working as expected
 From inside your virualenv:
 * `sudo apt-get install libpcre3 libpcre3-dev`
 * `apt-get install uwsgi uwsgi-plugin-python`
-
 * `pip install uwsgi`
 * test uwsgi install with `uwsgi --http :8000 --wsgi-file /usr/local/apps/PEW-EFH/mp/wsgi.py`
 * `sudo apt-get install nginx`
-* `sudo /etc/init.d/nginx start`
-* create nginx conf
-* add record to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
+* `sudo cp /usr/local/apps/PEW-EFH/deploy/efh.conf /etc/nginx/sites-available/efh`
+* `sudo rm /etc/nginx/sites-enabled/default`
+* `sudo ln -s /etc/nginx/sites-available/efh /etc/nginx/sites-enables/efh`
+* `sudo service nginx (re)start`
+* copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
+* `sudo chmod 777 /usr/local/apps/PEW-EFH/mp/logs/main.log` <- TODO: make this not necessary
 
