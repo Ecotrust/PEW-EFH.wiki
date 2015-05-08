@@ -91,7 +91,8 @@ Following along, use these variations on those steps to load the data:
 
 use `djrun` to test that things are working as expected
 
-## Installing on NGINX/uWSGI
+## Installing on NGINX/uWSGI 
+For reference [go here](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html)
 
 From inside your virualenv:
 * `sudo apt-get install libpcre3 libpcre3-dev`
