@@ -38,15 +38,21 @@ Load the sql file output by this script into your local dev postgis database. Th
 
     psql -U postgres -d efh -f planning_grid.sql
 
+If this fails, it may be due to a dependency - a foreign key exists in scenarios.PlanningUnitHabitatLookup for this project. You may wish to drop that table first, or run the first few lines of the SQL by hand and add `CASCADE` to the end of the `DROP TABLE scenarios_gridcell...` line.
+
 Note that, at this point, we have manually created a postgres table for the `scenario.GridCell` model so it does not need migrations. Unfortunately the `scenario.Scenario` model does. Since we can only do migrations on an app basis (not by model) we'll need to create the migration and manually remove the migration code related to gridcells. From the VM dev server
 
     dj schemamigration --auto scenarios
 
 Then open the `mp/scenarios/migrations/<migration>.py` file and delete all actions related to the `scenarios_gridcell` table from both the `forwards` and `backwards` methods.
 
-Finally, apply the migrations locally and commit them to the repo.
+Apply the migrations locally and commit them to the repo.
 
     dj migrate scenarios
+
+At this point it's a good idea to update your PlanningUnitHabitatLookup table
+
+    `dj import_habitat_lookup <your input csv>`
 
 Finally, test and update/check the google docs spreadsheet
 
