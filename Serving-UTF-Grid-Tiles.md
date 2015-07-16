@@ -107,3 +107,22 @@ plugins = python27   ### or 34 or whatever python you're using ###
 ...
 ```
 `sudo service nginx restart`
+
+## Displaying exposed attributes on click
+To get popups to show on clicking on the map, you must have done the following things:
+* serve the layer as utf grid tiles (see above)
+* Point the layer's 'utfurl' field at it: http://jachimo.ecotrust.org/tiles/PEW_coral_sponge_pred_hab_suit_all_utfgrid/${z}/${x}/${y}.json
+* have the necessary fields exposed in your tilestache config file (see "Configuring the tools and data" above )
+* include the display logic in media/js/clickAttributes.js under getGridAttributes()
+
+Examples:
+```
+        if ('UniqueID' in data) {
+            attrs.push({'display': 'UniqueID (for testing)', 'data': data['UniqueID']});
+        }
+
+        if ('COM_allow' in data) {
+            var com_allow = ((data['COM_allow'] == 'no') ? 'Prohibited' : 'Allowed') ;
+            attrs.push({'display': 'Commercial Fishing', 'data': com_allow});
+        }
+```
