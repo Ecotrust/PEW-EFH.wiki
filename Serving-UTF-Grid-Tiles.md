@@ -93,7 +93,9 @@ gid = www-data
 plugins = python27   ### or 34 or whatever python you're using ###
 ```
 `sudo ln -s /etc/uwsgi/apps-available/tilestache.ini /etc/uwsgi/apps-enabled/tilestache.ini`
+
 `sudo service uwsgi restart`
+
 `sudo vim /etc/nginx/sites-enabled/[conf]` ### whatever your conf file is ###
 ```
 [inside your server definition]...
