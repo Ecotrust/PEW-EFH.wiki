@@ -7,8 +7,10 @@
 ## Edit files to reflect the new schema
 
 * `scripts/field_map.json`: keys are the lowercase fieldname from the shapefile, values are the internal name used in python/js code.
+  * `scripts/draw_field_map.json`: if you are updating the **DRAWING** planning unit grid
 
 * `mp/scenarios/models.py`: modify the `GridCell` class to make sure all attributes are reflected in the schema.
+  * `mp/drawing/models.py`: if you are updating the **DRAWING** planning unit grid
 
 #### **If** the attribute is used for filtering:
 
@@ -29,6 +31,7 @@
 ## Create a SQL file and load new gridcell data
 
 Modify the `scripts/process_grid.sh` script, should be only the `SHP` and `FINAL` variables that need attention.
+* `scripts/process_drawing_grid.sh` for **DRAWING** planning unit grid
 
 Run the script from your virtual machine; outputs a sql file.
 
