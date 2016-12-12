@@ -46,26 +46,36 @@
 * Check out the code into /usr/local/apps/
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
-  * DATABASES 
-    * 'NAME': 'efh'
-    * 'USER': 'efhdbuser'           <- create in following step
-    * 'HOST': 'localhost'
-    * 'PASSWORD': 'efhdbpassword' <- create in following step
-  * MEDIA_ROOT = '/home/vagrant/marine-planner/media' 
+  * ###IF ON PRODUCTION SERVER
+    * DATABASES 
+      * 'NAME': 'efh'
+      * 'USER': 'efhdbuser'           <- create in following step
+      * 'HOST': 'localhost'
+      * 'PASSWORD': 'efhdbpassword' <- create in following step
+  * ###IF ON VAGRANT
+    * DATABASES 
+      * 'NAME': 'efh'
+      * 'USER': 'postgres'
+      * #'HOST': 'localhost'
+      * #'PASSWORD': ''
+  * MEDIA_ROOT = '/usr/local/apps/PEW-EFH/mediaroot' 
   * MEDIA_URL = '/media/'
   * SOCKET_URL = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
   * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/python2.7/site-packages/django/contrib/admin/static/admin/'
-* Recreate steps in scripts/vagrant_provision.sh
+* edit scripts/provision.sh
   * PROJECT_NAME="PEW-EFH"
+  * USER="postgres"
   * PROJECT_DIR=/usr/local/apps/PEW-EFH/mp
   * VIRTUALENV_DIR=/usr/local/apps/PEW-EFH/pew-env
   * APP_DB_NAME="efh"
   * check `CREATE DATABASE` and `\connect` values (should be `$APP_DB_NAME`)
-  * all 'su - vagrant' instances are replaced with 'bash'
-  * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
-  * USER="ubuntu"
+  * ###IF ON PRODUCTION SERVER
+    * all 'su - vagrant' instances are replaced with 'bash'
+    * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
+  * ###IF ON VAGRANT
+    * PIP_DOWNLOAD_CACHE=/home/vagrant/.pip_download_cache
 
 `sudo su postgres`
 
