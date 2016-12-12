@@ -32,7 +32,7 @@
   * postgresql-9.3
   * postgresql-9.3-postgis-2.1
   * postgresql-server-dev-9.3
-* `sudo apt-get install git python-dev python-pip python-virtualenv postgresql-9.3 postgresql-9.3-postgis-2.1 `postgresql-server-dev-9.3
+* `sudo apt-get install git python-dev python-pip python-virtualenv postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3`
 * for pillow install in setup script:
   * `sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk`
 * madrona currently requires elementtree to be installed separately:
