@@ -77,11 +77,17 @@
   * ###IF ON PRODUCTION SERVER
     * all 'su - vagrant' instances are replaced with 'bash'
 
+###IF ON PRODUCTION SERVER
 `sudo su postgres`
 
 `createuser -P efhdbuser` <- from settings above, same with pw
 
 `exit`
+
+###IF ON VAGRANT
+* Run provision by hand. 
+* Run the psql lines as posgres without variables
+* `mkdir /home/vagerant/.pip_download_cache`
 
 Add db user to pg_hba.conf:
 * `vim /etc/postgresql/9.3/main/pg_hba.conf`
