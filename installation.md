@@ -63,7 +63,7 @@
   * SOCKET_URL = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
-  * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/python2.7/site-packages/django/contrib/admin/static/admin/'
+  * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/lib/python2.7/site-packages/django/contrib/admin/static/admin/'
 * edit scripts/provision.sh
   * PROJECT_NAME="PEW-EFH"
   * USER="postgres"
