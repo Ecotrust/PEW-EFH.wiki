@@ -66,16 +66,16 @@
   * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/lib/python2.7/site-packages/django/contrib/admin/static/admin/'
 * edit scripts/provision.sh
   * PROJECT_NAME="PEW-EFH"
-  * USER="postgres"
+  * ###IF ON PRODUCTION SERVER
+    * USER="postgres"
+  * ###IF ON VAGRANT
+    * USER="vagrant"
   * PROJECT_DIR=/usr/local/apps/PEW-EFH/mp
   * VIRTUALENV_DIR=/usr/local/apps/PEW-EFH/pew-env
   * APP_DB_NAME="efh"
   * check `CREATE DATABASE` and `\connect` values (should be `$APP_DB_NAME`)
   * ###IF ON PRODUCTION SERVER
     * all 'su - vagrant' instances are replaced with 'bash'
-    * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
-  * ###IF ON VAGRANT
-    * PIP_DOWNLOAD_CACHE=/home/vagrant/.pip_download_cache
 
 `sudo su postgres`
 
