@@ -4,9 +4,10 @@
 * git
 * vagrant (if installing to vm)
 
-## VM Setup
+## VM Setup (currently not working - needs vagrant provision updates)
 * Check out the code
 * Create and update mp/settings_local.py
+  * `cp PEW-EFH/mp/settings_local.template PEW-EFH/mp/settings_local.py`
   * MEDIA_ROOT = '/home/vagrant/marine-planner/mediaroot' 
   * MEDIA_URL = '/media/'
   * SOCKET_URL = ''
