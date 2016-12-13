@@ -94,12 +94,18 @@ Add db user to pg_hba.conf:
 * add lines:
   * `host    username   dbname    127.0.0.1/32  trust`   
   * `host    username   dbname    ::1/128       trust`
+* ##IF VAGRANT HAVE FIRST ENTRY:
+  * `local   all        all                     peer`
 * save and close
 * restart postgres: `sudo service postgresql restart`
 
 `/usr/local/apps/PEW-efh/scripts/provision.sh`  <- whatever you named your provisioning script
 
 `sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
+
+`dj syncdb`
+
+`dj migrate`
 
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/layer-data.json`
 
