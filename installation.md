@@ -134,7 +134,7 @@ From inside your virualenv:
 * `sudo apt-get install nginx`
 * `sudo cp /usr/local/apps/PEW-EFH/deploy/efh.conf /etc/nginx/sites-available/efh`
 * `sudo rm /etc/nginx/sites-enabled/default`
-* `sudo ln -s /etc/nginx/sites-available/efh /etc/nginx/sites-enables/efh`
+* `sudo ln -s /etc/nginx/sites-available/efh /etc/nginx/sites-enabled/efh`
 * `sudo service nginx (re)start`
 * copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
 * `sudo chmod 777 /usr/local/apps/PEW-EFH/mp/logs/main.log` <- TODO: make this not necessary
