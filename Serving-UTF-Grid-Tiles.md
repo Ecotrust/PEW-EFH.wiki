@@ -1,20 +1,18 @@
 # UTF-Grid Tiles with Mapnik and TileStache
 
 ## Installation
-Normally we would use our tile server for this, but it does not seem to be up-to-date enough to support UTF-Grid tiles. Currently reinstalling everyting on it seems a bit risky, so we'll install locally on our server.
-
-If you have not already installed the following for a web app, install now:
-
-`apt-get install uwsgi`
-`apt-get install python-virtualenv`
+Normally we would use our tile server for this, but it does not seem to be up-to-date enough to support UTF-Grid tiles. Currently reinstalling everything on it seems a bit risky, so we'll install locally on our server.
 
 I recommend doing this in a virtual environment.
 
-Use apt-get (or whatever package manager you have) to install:
-* python-dev
-* libboost-all-dev
-* redis-server
-* uwsgi-plugin-python
+If you have not installed the following, use `apt-get` (or whatever package manager you have) to install:
+* python-dev  
+  `apt-get install python-dev`  
+* libboost-all-dev `apt-get install libboost-all-dev`
+* redis-server  `apt-get install redis-server`  
+* uwsgi-plugin-python `apt-get install uwsgi-plugin-python`  
+* uwsgi `apt-get install uwsgi`
+* python-virtualenv `apt-get install python-virtualenv`
 
 Use pip to install:
 * redis
