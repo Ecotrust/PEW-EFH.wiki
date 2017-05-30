@@ -4,7 +4,9 @@
 Normally we would use our tile server for this, but it does not seem to be up-to-date enough to support UTF-Grid tiles. Currently reinstalling everyting on it seems a bit risky, so we'll install locally on our server.
 
 If you have not already installed the following for a web app, install now:
+
 `apt-get install uwsgi`
+`apt-get install python-virtualenv`
 
 I recommend doing this in a virtual environment.
 
