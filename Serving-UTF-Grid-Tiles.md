@@ -7,12 +7,20 @@ I recommend doing this in a virtual environment.
 
 If you have not installed the following, use `apt-get` (or whatever package manager you have) to install:
 * python-dev  
-  `apt-get install python-dev`  
-* libboost-all-dev `apt-get install libboost-all-dev`
-* redis-server  `apt-get install redis-server`  
-* uwsgi-plugin-python `apt-get install uwsgi-plugin-python`  
-* uwsgi `apt-get install uwsgi`
-* python-virtualenv `apt-get install python-virtualenv`
+* libboost-all-dev 
+* redis-server  
+* uwsgi-plugin-python   
+* uwsgi
+* python-virtualenv
+
+```
+apt-get install python-dev
+apt-get install libboost-all-dev
+apt-get install redis-server
+apt-get install uwsgi-plugin-python
+apt-get install uwsgi
+apt-get install python-virtualenv
+```
 
 Use pip to install:
 * redis
