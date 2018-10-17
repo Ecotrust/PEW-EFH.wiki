@@ -67,6 +67,15 @@ tar -xvzf elementtree-1.2.6-20050316.tar.gz
 cd /tmp/elementtree-1.2.6-20050316
 python setup.py install
 ```
+* Install GEOS:
+```
+wget http://download.osgeo.org/geos/geos-3.3.0.tar.bz2
+tar xjf geos-3.3.0.tar.bz2
+cd geos-3.3.0
+./configure
+make
+sudo make install
+```
 * install GDAL:
 ```
 cd /tmp
