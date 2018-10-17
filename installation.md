@@ -53,19 +53,21 @@ sudo mkdir /usr/local/apps/
 cd /usr/local/apps/
 git clone https://github.com/Ecotrust/PEW-EFH.git
 ```
+## Provision Via Script
+While trying to use these notes from years ago, I struggled to reinstall this tool. Halfway through doing everything by hand (see below) I found a provisioning script to do a lot of the work for me:
+```
+cd /usr/local/apps/PEW-EFH/scripts
+sudo su root
+./provision.sh
+```
+
+## Provision By Hand
+This doesn't fully work, and has many extraneous steps.
 * create python virtual environment folder:
 ```
 cd /usr/local/apps/PEW-EFH
 virtualenv pew-env
 source pew-env/bin/activate
-```
-* madrona currently requires elementtree to be installed separately:
-```
-cd /tmp
-wget http://effbot.org/media/downloads/elementtree-1.2.6-20050316.tar.gz
-tar -xvzf elementtree-1.2.6-20050316.tar.gz
-cd /tmp/elementtree-1.2.6-20050316
-python setup.py install
 ```
 * Install GEOS:
 ```
@@ -86,6 +88,16 @@ cd gdal-1.10.1/
 make
 sudo make install
 ```
+## Resume regularly scheduled installation
+* madrona currently requires elementtree to be installed separately:
+```
+cd /tmp
+wget http://effbot.org/media/downloads/elementtree-1.2.6-20050316.tar.gz
+tar -xvzf elementtree-1.2.6-20050316.tar.gz
+cd /tmp/elementtree-1.2.6-20050316
+python setup.py install
+```
+
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
   * ###IF ON PRODUCTION SERVER
