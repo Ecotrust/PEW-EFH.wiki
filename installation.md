@@ -41,7 +41,17 @@ sudo apt-get upgrade
   * gdal-bin
   * libgdal-dev
 ```
-sudo apt-get install git python-dev python-pip python-virtualenv postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3 -y
+sudo apt-get install git python-dev python-pip python-virtualenv -y
+```
+* For Postgresql 9.3 (original)
+```
+sudo apt-get install postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3 -y
+```
+* For PostgreSQL 9.6 (updated)
+```
+sudo add-apt-repository "deb https://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main"
+sudo apt-get update
+sudo apt-get install postgresql-9.6 postgresql-9.6-postgis-2.4 postgresql-server-dev-9.6 --force-yes
 ```
 * for pillow install in setup script:
 ```
