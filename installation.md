@@ -38,6 +38,8 @@ sudo apt-get upgrade
   * postgresql-9.3
   * postgresql-9.3-postgis-2.1
   * postgresql-server-dev-9.3
+  * gdal-bin
+  * libgdal-dev
 ```
 sudo apt-get install git python-dev python-pip python-virtualenv postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3 -y
 ```
@@ -64,6 +66,16 @@ wget http://effbot.org/media/downloads/elementtree-1.2.6-20050316.tar.gz
 tar -xvzf elementtree-1.2.6-20050316.tar.gz
 cd /tmp/elementtree-1.2.6-20050316
 python setup.py install
+```
+* install GDAL:
+```
+cd /tmp
+wget https://download.osgeo.org/gdal/1.10.1/gdal-1.10.1.tar.gz
+tar xzf gdal-1.10.1.tar.gz
+cd gdal-1.10.1/
+./configure
+make
+sudo make install
 ```
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
