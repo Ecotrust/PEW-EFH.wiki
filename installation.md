@@ -25,6 +25,11 @@
 * Point a browser at http://localhost:8000
 
 ## Independent Server Setup
+* Update: 
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
 * install:
   * git
   * python-dev
@@ -33,17 +38,33 @@
   * postgresql-9.3
   * postgresql-9.3-postgis-2.1
   * postgresql-server-dev-9.3
-* `sudo apt-get install git python-dev python-pip python-virtualenv postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3`
+```
+sudo apt-get install git python-dev python-pip python-virtualenv postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3 -y
+```
 * for pillow install in setup script:
-  * `sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk`
+```
+sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk -y
+```
+* Check out the code
+```
+sudo mkdir /usr/local/apps/
+cd /usr/local/apps/
+git clone https://github.com/Ecotrust/PEW-EFH.git
+```
+* create python virtual environment folder:
+```
+cd /usr/local/apps/PEW-EFH
+virtualenv pew-env
+source pew-env/bin/activate
+```
 * madrona currently requires elementtree to be installed separately:
-  * `cd /tmp`
-  * `wget http://effbot.org/media/downloads/elementtree-1.2.6-20050316.tar.gz`
-  * `tar -xvzf elementtree-1.2.6-20050316.tar.gz`
-  * `cd /tmp/elementtree-1.2.6-20050316`
-  * `python setup.py install`
-
-* Check out the code into /usr/local/apps/
+```
+cd /tmp
+wget http://effbot.org/media/downloads/elementtree-1.2.6-20050316.tar.gz
+tar -xvzf elementtree-1.2.6-20050316.tar.gz
+cd /tmp/elementtree-1.2.6-20050316
+python setup.py install
+```
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
   * ###IF ON PRODUCTION SERVER
