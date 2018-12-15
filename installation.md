@@ -41,13 +41,15 @@ sudo apt-get upgrade
   * gdal-bin
   * libgdal-dev
 ```
-sudo apt-get install git python-dev python-pip python-virtualenv -y
+sudo apt-get install git vim python2.7-dev python-pip python-virtualenv -y
 ```
-* For Postgresql 9.3 (original)
+* PostgreSQL (10) for Ubuntu 18.04+ (updated)
 ```
-sudo apt-get install postgresql-9.3 postgresql-9.3-postgis-2.1 postgresql-server-dev-9.3 -y
+sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+sudo apt-get update
+sudo apt install postgresql postgresql-contrib sudo apt-get install postgresql-10-postgis-2.5 postgresql-server-dev-10 --force-yes -y
 ```
-* For PostgreSQL 9.6 (updated)
+* For PostgreSQL 9.6 (older)
 ```
 sudo add-apt-repository "deb https://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main"
 sudo apt-get update
