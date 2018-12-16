@@ -159,8 +159,8 @@ python setup.py install
 * Run the psql lines as posgres without variables
 * `mkdir /home/vagrant/.pip_download_cache`
 
-Add db user to pg_hba.conf:
-* `vim /etc/postgresql/9.3/main/pg_hba.conf`
+Add db user to pg_hba.conf ("10" for postgres 10, "9.6" otherwise):
+* `vim /etc/postgresql/10/main/pg_hba.conf`
 * add lines:
   * `host    username   dbname    127.0.0.1/32  trust`   
   * `host    username   dbname    ::1/128       trust`
