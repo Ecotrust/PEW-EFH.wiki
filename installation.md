@@ -173,6 +173,11 @@ Add db user to pg_hba.conf ("10" for postgres 10, "9.6" otherwise):
 
 `sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
 
+Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stackoverflow.com/a/18721622)):
+`vim /usr/local/apps/PEW-EFH/pew-env/lib/python2.7/site-packages/django/contrib/gis/geos/libgeos.py`
+* Find the line `ver = geos_version().decode()`
+* Edit it to read `ver = geos_version().decode().split(' ')[0]`
+
 `dj syncdb`
 
 `dj migrate`
