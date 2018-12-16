@@ -59,6 +59,10 @@ sudo apt-get install postgresql-9.6 postgresql-9.6-postgis-2.4 postgresql-server
 ```
 sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk -y
 ```
+* more dependencies
+```
+sudo apt-get install libcurl4-openssl-dev libssl-dev -y
+```
 * Check out the code
 ```
 sudo mkdir /usr/local/apps/
