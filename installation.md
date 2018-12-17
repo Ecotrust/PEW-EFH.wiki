@@ -173,6 +173,8 @@ Add db user to pg_hba.conf ("10" for postgres 10, "9.6" otherwise):
 
 `sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
 
+## Configuring the Database
+
 Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stackoverflow.com/a/18721622)):
 `vim /usr/local/apps/PEW-EFH/pew-env/lib/python2.7/site-packages/django/contrib/gis/geos/libgeos.py`
 * Find the line `ver = geos_version().decode()`
@@ -182,6 +184,9 @@ Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stack
 
 `dj migrate`
 
+## Loading Data Into Database
+### Base data and Scenario Cell Planning Units (for filtering, scenario.models.GridCell)
+
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/layer-data.json`
 
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
@@ -190,11 +195,13 @@ Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stack
 
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/scenario_species.json`
 
+### Detailed Aggregate Planning Unit Layer Import (drawing.models.GridCell)
+
 Get the SQL file created in the first steps of [this process](https://github.com/point97/marine-planner/blob/ofr/docs/Updating_for_new_grid.md#create-a-sql-file-and-load-new-gridcell-data) and put it somewhere handy.
 
 Following along, use these variations on those steps to load the data:
 
-`psql -U postgres -d efh -f /usr/local/apps/PEW-EFH/data/PEW_5nm_PUG.sql` <-replace file and path with your own
+`psql -U postgres -d efh -f /usr/local/apps/PEW-EFH/data/PU_EFH_Metrics.sql` <-replace file and path with your own
 
 `dj install_media`
 
