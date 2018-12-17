@@ -186,7 +186,9 @@ Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stack
 
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
 
-`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
+(this next one will take a while):
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/scenario_species.json`
 
 Get the SQL file created in the first steps of [this process](https://github.com/point97/marine-planner/blob/ofr/docs/Updating_for_new_grid.md#create-a-sql-file-and-load-new-gridcell-data) and put it somewhere handy.
 
