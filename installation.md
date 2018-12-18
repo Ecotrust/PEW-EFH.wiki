@@ -185,6 +185,11 @@ Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stack
 `dj migrate`
 
 ## Loading Data Into Database
+If you have a DB dump of an existing server, you can skip these next two bits and just run:
+```
+psql -U postgres -d efh -f /path/to/your/db_dump.sql
+```
+
 ### Base data and Scenario Cell Planning Units (for filtering, scenario.models.GridCell)
 
 `dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/layer-data.json`
