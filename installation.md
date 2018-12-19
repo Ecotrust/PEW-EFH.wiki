@@ -4,27 +4,7 @@
 * git
 * vagrant (if installing to vm)
 
-## VM Setup (currently not working - needs vagrant provision updates)
-* Check out the code
-* Create and update mp/settings_local.py
-  * `cp PEW-EFH/mp/settings_local.template PEW-EFH/mp/settings_local.py`
-  * MEDIA_ROOT = '/home/vagrant/marine-planner/mediaroot' 
-  * MEDIA_URL = '/media/'
-  * SOCKET_URL = ''
-  * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
-  * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
-  * ADMIN_MEDIA_PATH = '/home/vagrant/.virtualenvs/marine-planner/lib/python2.7/site-packages/django/contrib/admin/static/admin/'
-* `vagrant up`
-* `vagrant ssh`
-* `dj syncdb` [ dj is alias for `python manage.py` ]
-* `dj loaddata fixtures/layer_data.json`
-* `dj loaddata fixtures/project_settings.json`
-* `dj site localhost:8000`
-* `dj createsuperuser`
-* `djrun` [ same as `python manage.py runserver 0.0.0.0:8000` ]
-* Point a browser at http://localhost:8000
-
-## Independent Server Setup
+## Server Setup
 * Update: 
 ```
 sudo apt-get update
