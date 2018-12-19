@@ -297,3 +297,29 @@ And set the time to your desired restart time.
 
 Read the source document for more details.
 
+## Automatic AWS Volume Snapshots
+Install AWS Cli:
+* Be sure to:
+   * run as root (`su root`)
+   * not be in a virtual environment (`deactivate`)
+```
+apt-get install awscli
+pip install awscli --upgrade --user
+```
+Next you will need to collect the following and add them to the appropriate lines near the top of [/usr/local/apps/PEW-EFH/scripts/efh_prod_snapshot.sh](https://github.com/Ecotrust/PEW-EFH/blob/master/scripts/efh_prod_snapshot.sh#L19):
+* your AWS instance's region
+* your AWS_ACCESS_KEY_ID
+* your AWS_SECRET_ACCESS_KEY
+* your instance's volume's volume ID
+
+NOTE: You may wish to copy efh_prod_snapshot.sh to a new script to be edited locally so that you don't have to deal with merge conflicts. If you do so, be sure to keep the new script name and permissions in mind while performing the following steps.
+
+Add those, then add the script as a cron job:
+```
+sudo crontab -e
+```
+add the job with the following line (yes, it has to be bash):
+```
+0 10 1 * * /bin/bash /usr/local/apps/PEW-EFH/scripts/efh_prod_snapshot.sh
+```
+Note - this was installed to run for a Pacific Coast audience on a server running UTC. 10AM UTC is the 'wee hours' for Pacific Time (2 or 3 AM, daylight savings time dependent).
