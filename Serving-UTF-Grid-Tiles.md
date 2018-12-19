@@ -3,30 +3,36 @@
 ## Installation
 Normally we would use our tile server for this, but it does not seem to be up-to-date enough to support UTF-Grid tiles. Currently reinstalling everything on it seems a bit risky, so we'll install locally on our server.
 
-I recommend doing this in a virtual environment.
-
-If you have not installed the following, use `apt-get` (or whatever package manager you have) to install:
-* python-dev  
-* libboost-all-dev 
-* redis-server  
-* uwsgi-plugin-python   
-* uwsgi
-* python-virtualenv
-
+Run the following:
 ```
-apt-get install python-dev
-apt-get install libboost-all-dev
-apt-get install redis-server
-apt-get install uwsgi-plugin-python
-apt-get install uwsgi
-apt-get install python-virtualenv
+sudo apt-get install -y git python2.7-dev libboost-all-dev redis-server uwsgi-plugin-python uwsgi python-virtualenv tilestache
 ```
+Run the following for EFH:
+```
+cd /usr/local/apps/
+git clone https://github.com/Ecotrust/efh-tilestache.git
+cd efh-tilestache
+virtualenv env
+source /usr/local/apps/tilestache/env/bin/activate
+pip install -r requirements.txt
+```
+Then you can skip down to 'Create TileStache uWSGI Definition'
 
+IF NOT EFH:
+```
+cd /usr/local/apps/
+mkdir tilestache
+cd tilestache
+virtualenv env
+source env/bin/activate
+```
+and...
 Use pip to install:
-* redis
-* modestmaps
-* tilestache
-* mapnik
+* redis==2.10.3
+* ModestMaps==1.4.6
+* TileStache==1.50.1
+* mapnik==0.1
+* Pillow==2.9.0
 
 ## Configuring the tools and data
 Be sure you have the following files saved somewhere on the tile server:
@@ -91,6 +97,9 @@ sys.path[:0] = new_sys_path
 import TileStache
 application = TileStache.WSGITileServer(config_file)
 ```
+## Create TileStache uWSGI Definition
+If you are installing from the efh repo, you will need to change references below from `/usr/local/apps/tilestache` to `/usr/local/apps/efh-tilestache`. Alternatively you could instead `mv` 'efh-tilestache' to just 'tilestache'
+
 `vim /etc/uwsgi/apps-available/tilestache.ini`
 ```
 [uwsgi]
