@@ -64,7 +64,7 @@ Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stack
 * Find the line `ver = geos_version().decode()`
 * Edit it to read `ver = geos_version().decode().split(' ')[0]`
 
-## Resume regularly scheduled installation
+## Database Settings
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
   * ###IF ON PRODUCTION SERVER
@@ -98,12 +98,13 @@ Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stack
   * ###IF ON PRODUCTION SERVER
     * all 'su - vagrant' instances are replaced with 'bash'
 
-###IF ON PRODUCTION SERVER
-`sudo su postgres`
-
-`createuser -P efhdbuser` <- from settings above, same with pw
-
-`exit`
+#### IF ON PRODUCTION SERVER
+Replace efhdbuser (and the requested password) with the settings you provided above:
+```
+sudo su postgres
+createuser -P efhdbuser
+exit
+```
 
 Add db user to pg_hba.conf ("10" for postgres 10, "9.6" otherwise):
 * `vim /etc/postgresql/10/main/pg_hba.conf`
@@ -205,7 +206,19 @@ Following along, use these variations on those steps to load the data:
 
 use `djrun` to test that things are working as expected
 
-## Additional Installation Considerations:
+## Additional Installation Considerations/Configuration:
+### Swap Space
+* Most servers run SSDs now - swap is bad for SSD lifespans, and is not recommended. If you are on a spinny disk or absolutely need the help with Memory, go ahead and enable swap space now:
+```
+sudo fallocate -l 1G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+sudo cp /etc/fstab /etc/fstab.bak
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab/swapfile none swap sw 0 0
+```
+This gives you 1G swap space (line 1) and then enforces that the swapfile is assigned at boot so you don't have to do this every time.
+
 ### EMAIL
 `sudo apt-get install postfix`
 
