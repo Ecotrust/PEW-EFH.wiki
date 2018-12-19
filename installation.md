@@ -47,7 +47,7 @@ sudo apt-get install git vim python2.7-dev python-pip python-virtualenv -y
 ```
 sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
 sudo apt-get update
-sudo apt install postgresql postgresql-contrib sudo apt-get install postgresql-10-postgis-2.5 postgresql-server-dev-10 --force-yes -y
+sudo apt install postgresql postgresql-contrib postgresql-10-postgis-2.5 postgresql-server-dev-10 --force-yes -y
 ```
 * For PostgreSQL 9.6 (older)
 ```
