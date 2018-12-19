@@ -69,42 +69,6 @@ sudo mkdir /usr/local/apps/
 cd /usr/local/apps/
 git clone https://github.com/Ecotrust/PEW-EFH.git
 ```
-## Provision Via Script
-While trying to use these notes from years ago, I struggled to reinstall this tool. Halfway through doing everything by hand (see below) I found a provisioning script to do a lot of the work for me:
-```
-cd /usr/local/apps/PEW-EFH/scripts
-sudo su root
-./provision.sh
-```
-
-## Provision By Hand
-This doesn't fully work, and has many extraneous steps.
-* create python virtual environment folder:
-```
-cd /usr/local/apps/PEW-EFH
-virtualenv pew-env
-source pew-env/bin/activate
-```
-* Install GEOS:
-```
-wget http://download.osgeo.org/geos/geos-3.3.0.tar.bz2
-tar xjf geos-3.3.0.tar.bz2
-cd geos-3.3.0
-./configure
-make
-sudo make install
-```
-* install GDAL:
-```
-cd /tmp
-wget https://download.osgeo.org/gdal/1.10.1/gdal-1.10.1.tar.gz
-tar xzf gdal-1.10.1.tar.gz
-cd gdal-1.10.1/
-./configure
-make
-sudo make install
-```
-## Resume regularly scheduled installation
 * madrona currently requires elementtree to be installed separately:
 ```
 cd /tmp
@@ -114,6 +78,13 @@ cd /tmp/elementtree-1.2.6-20050316
 python setup.py install
 ```
 
+Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stackoverflow.com/a/18721622)):
+`pip install "geos==0.2.1"`
+`vim /usr/local/apps/PEW-EFH/pew-env/lib/python2.7/site-packages/django/contrib/gis/geos/libgeos.py`
+* Find the line `ver = geos_version().decode()`
+* Edit it to read `ver = geos_version().decode().split(' ')[0]`
+
+## Resume regularly scheduled installation
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
   * ###IF ON PRODUCTION SERVER
@@ -154,11 +125,6 @@ python setup.py install
 
 `exit`
 
-###IF ON VAGRANT
-* Run provision by hand. 
-* Run the psql lines as posgres without variables
-* `mkdir /home/vagrant/.pip_download_cache`
-
 Add db user to pg_hba.conf ("10" for postgres 10, "9.6" otherwise):
 * `vim /etc/postgresql/10/main/pg_hba.conf`
 * add lines:
@@ -169,17 +135,16 @@ Add db user to pg_hba.conf ("10" for postgres 10, "9.6" otherwise):
 * save and close
 * restart postgres: `sudo service postgresql restart`
 
-`/usr/local/apps/PEW-efh/scripts/provision.sh`  <- whatever you named your provisioning script
+## Provisioning Script
+```
+cd /usr/local/apps/PEW-EFH/scripts
+sudo su root
+./provision.sh
+```
 
 `sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
 
 ## Configuring the Database
-
-Hack to support old GeoDjango on new servers (thanks to [nachopro](https://stackoverflow.com/a/18721622)):
-`vim /usr/local/apps/PEW-EFH/pew-env/lib/python2.7/site-packages/django/contrib/gis/geos/libgeos.py`
-* Find the line `ver = geos_version().decode()`
-* Edit it to read `ver = geos_version().decode().split(' ')[0]`
-
 `dj syncdb`
 
 `dj migrate`
