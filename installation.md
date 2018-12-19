@@ -177,7 +177,14 @@ Following along, use these variations on those steps to load the data:
 
 use `djrun` to test that things are working as expected
 
-## Tilestache
+## Additional Installation Considerations:
+### EMAIL
+`sudo apt-get install postfix`
+
+### Monitoring
+`sudo apt-get install munin munin-node`
+
+### Tilestache
 In an effort to support as many found layers as possible, early efforts to run a WMS locally were made before MapBox Studio offered flexible and affordable (free) plans. The process was arduous, including updating/reprojecting the shapefile, cobbling together several tools (old MapBox  tools like TileMill and TileStream) to generate XML style files, and then mofifying those files by hand to run on Tilestache wherever we put them on the server.
 
 While this process should not be continued, many legacy layers (43) exist on the production server. Moving them to MapBox would take time and require restyling all of them inside of MapBox Studio, and would risk being enough data that MapBox would no longer be a free option.
@@ -186,7 +193,7 @@ Documentation on the installation process for Pew EFH servers can be found here:
 
 Documentation for the TileStache project can be found here: http://tilestache.org/ 
 
-## Installing on NGINX/uWSGI 
+### NGINX/uWSGI 
 For reference [go here](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html)
 
 From inside your virualenv:
