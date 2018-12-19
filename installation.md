@@ -150,9 +150,57 @@ sudo su root
 `dj migrate`
 
 ## Loading Data Into Database
-If you have a DB dump of an existing server, you can skip these next two bits and just run:
+If you have a DB dump of an existing server do the following (assuming postgres is db user):
+```
+sudo su postgres
+dropdb efh
+psql
+```
+Then into the SQL prompt, follow along with the provision script (assuming 'efh' for db name):
+```
+CREATE DATABASE efh;
+\connect efh
+CREATE EXTENSION postgis;
+CREATE EXTENSION postgis_topology;
+
+insert into spatial_ref_sys (srid, auth_name, auth_srid, srtext, proj4text)
+values (99996, 'EPSG', 99996, 'Marco Albers', '+proj=aea +lat_1=37.25 +lat_2=40.25 +lat_0=36 +lon_0=-72 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
+
+CREATE OPERATOR CLASS gist_geometry_ops
+FOR TYPE geometry USING GIST AS
+STORAGE box2df,
+OPERATOR        1        <<  ,
+OPERATOR        2        &<  ,
+OPERATOR        3        &&  ,
+OPERATOR        4        &>  ,
+OPERATOR        5        >>  ,
+OPERATOR        6        ~=  ,
+OPERATOR        7        ~   ,
+OPERATOR        8        @   ,
+OPERATOR        9        &<| ,
+OPERATOR        10       <<| ,
+OPERATOR        11       |>> ,
+OPERATOR        12       |&> ,
+
+OPERATOR        13       <-> FOR ORDER BY pg_catalog.float_ops,
+OPERATOR        14       <#> FOR ORDER BY pg_catalog.float_ops,
+FUNCTION        8        geometry_gist_distance_2d (internal, geometry, int4),
+
+FUNCTION        1        geometry_gist_consistent_2d (internal, geometry, int4),
+FUNCTION        2        geometry_gist_union_2d (bytea, internal),
+FUNCTION        3        geometry_gist_compress_2d (internal),
+FUNCTION        4        geometry_gist_decompress_2d (internal),
+FUNCTION        5        geometry_gist_penalty_2d (internal, internal, internal),
+FUNCTION        6        geometry_gist_picksplit_2d (internal, internal),
+FUNCTION        7        geometry_gist_same_2d (geom1 geometry, geom2 geometry, internal);
+\q
+```
+go back to your main user and load the DB, followed by some quick setup on it
 ```
 psql -U postgres -d efh -f /path/to/your/db_dump.sql
+python /usr/local/apps/PEW-EFH/mp/manage.py syncdb
+python /usr/local/apps/PEW-EFH/mp/manage.py migrate
+python /usr/local/apps/PEW-EFH/mp/manage.py enable_sharing --all
 ```
 
 ### Base data and Scenario Cell Planning Units (for filtering, scenario.models.GridCell)
