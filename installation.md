@@ -220,7 +220,24 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab/swapfile none swap sw
 This gives you 1G swap space (line 1) and then enforces that the swapfile is assigned at boot so you don't have to do this every time.
 
 ### EMAIL
-`sudo apt-get install postfix`
+```
+sudo apt-get install postfix
+sudo apt-get install postgrey
+```
+edit `/usr/local/apps/PEW-EFH/mp/settings_local.py`:
+```
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'localhost'
+EMAIL_PORT = 25
+EMAIL_HOST_USER = ''
+EMAIL_HOST_PASSWORD = ''
+EMAIL_USE_TLS = False
+DEFAULT_FROM_EMAIL = 'Pew Marine Planner <noreply@pewmarineplanner.ecotrust.org>'
+```
+* Edit the HOST_USER and HOST_PASSWORD as necessary.
+* Be sure that the domain for the DEFAULT_FROM_EMAIL matches that given when installing postfix.
+   * If not (or you don't recall) you can edit `/etc/postfix/main.cf` and set your `myhostname` field to be the same domain.
+* SPF: You may wish to update your DNS records to manage for SPF
 
 ### Monitoring
 `sudo apt-get install munin munin-node`
@@ -321,3 +338,10 @@ add the job with the following line (yes, it has to be bash):
 0 10 1 * * /bin/bash /usr/local/apps/PEW-EFH/scripts/efh_prod_snapshot.sh
 ```
 Note - this was installed to run for a Pacific Coast audience on a server running UTC. 10AM UTC is the 'wee hours' for Pacific Time (2 or 3 AM, daylight savings time dependent).
+
+## Using a different domain name
+This will be tricky. Here is a list of places that I know for sure you'll need to update the domain name (this likely is not everywhere it needs to change):
+* /etc/postfix/main.cf
+* /etc/nginx/sites-available/efh
+* http://pewmarineplanner.ecotrust.org/admin/sites/site/1/
+* Any SSL certs setup that have been added
