@@ -357,7 +357,7 @@ sudo apt-get install spawn-fcgi
 sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.init /etc/init.d/mapserv
 sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.service /etc/systemd/system/mapserv.service
 sudo chmod +x /etc/init.d/mapserv
-sudo /etc/init.d/mapserv start
+sudo systemctl enable mapserv
 ```
 make sure you have the following in your NGINX conf in your 'server' block:
 ```
