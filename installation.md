@@ -339,9 +339,64 @@ add the job with the following line (yes, it has to be bash):
 ```
 Note - this was installed to run for a Pacific Coast audience on a server running UTC. 10AM UTC is the 'wee hours' for Pacific Time (2 or 3 AM, daylight savings time dependent).
 
+## MapServer Installation
+OGC-Compliant WMS servers may not always serve layers in the projection needed for web-mapping. Since the mapping tool under MarinePlanner (OpenLayers2) does no support on-the-fly reprojection of raster layers, we need to make sure that we can call a tool to do the work for us. MapServer can do this, if configured correctly.
+
+If you didn't add the ubuntugis-unstable directory when installing the tool above, do it now:
+```
+sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
+sudo apt-get update
+```
+Then install mapserver and mapcache:
+```
+sudo apt-get install -y cgi-mapserver mapserver-bin mapcache-cgi mapcache-tools
+```
+Then do the following steps (scripted borrowing heavily from ZackadDev [here](https://blog.zackad.com/en/2017/09/06/configuring-mapserver-with-nginx-using-fast-cgi.html):
+```
+sudo apt-get install spawn-fcgi
+sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.ini /etc/init.d/mapserv
+sudo chmod +x /etc/init.d/mapserv
+sudo /etc/init.d/mapserv start
+```
+make sure you have the following in your NGINX conf in your 'server' block:
+```
+add_header Access-Control-Allow-Origin *;
+
+location /mapserver/ {
+        fastcgi_pass 127.0.0.1:9999;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_NAME /usr/bin/mapserv$fastcgi_script_name;
+    }
+```
+Add the generic mapfile:
+```
+sudo mkdir /mapfiles
+sudo cp /usr/local/apps/PEW-EFH/deploy/generic.map /mapfiles/generic.map
+```
+Make sure MapServer starts on boot:
+```
+sudo vim /etc/rc.local
+```
+add a line like:
+```
+/etc/init.d/mapserv start
+```
+
+Then reboot, or run the following to test your results:
+```
+/etc/init.d/mapserv start
+sudo service nginx reload
+```
+
+If you see the following error when opening [this](http://pewmarineplanner.ecotrust.org/mapserver/), then all went well:
+```
+No query information to decode. QUERY_STRING is set, but empty.
+```
+
 ## Using a different domain name
 This will be tricky. Here is a list of places that I know for sure you'll need to update the domain name (this likely is not everywhere it needs to change):
 * /etc/postfix/main.cf
 * /etc/nginx/sites-available/efh
 * http://pewmarineplanner.ecotrust.org/admin/sites/site/1/
 * Any SSL certs setup that have been added
+* line 13 in /mapfiles/generic.map
