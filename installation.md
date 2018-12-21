@@ -354,7 +354,8 @@ sudo apt-get install -y cgi-mapserver mapserver-bin mapcache-cgi mapcache-tools
 Then do the following steps (scripted borrowing heavily from ZackadDev [here](https://blog.zackad.com/en/2017/09/06/configuring-mapserver-with-nginx-using-fast-cgi.html):
 ```
 sudo apt-get install spawn-fcgi
-sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.ini /etc/init.d/mapserv
+sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.init /etc/init.d/mapserv
+sudo vp /usr/local/apps/PEW-EFH/deploy/mapserv.service /etc/systemd/system/mapserv.service
 sudo chmod +x /etc/init.d/mapserv
 sudo /etc/init.d/mapserv start
 ```
