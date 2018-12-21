@@ -342,7 +342,7 @@ Note - this was installed to run for a Pacific Coast audience on a server runnin
 ## MapServer Installation
 OGC-Compliant WMS servers may not always serve layers in the projection needed for web-mapping. Since the mapping tool under MarinePlanner (OpenLayers2) does no support on-the-fly reprojection of raster layers, we need to make sure that we can call a tool to do the work for us. MapServer can do this, if configured correctly.
 
-If you didn't add the ubuntugis-unstable directory when installing the tool above, do it now:
+If you didn't add the ubuntugis-unstable repository when installing the tool above, do it now:
 ```
 sudo add-apt-repository ppa:ubuntugis/ubuntugis-unstable
 sudo apt-get update
