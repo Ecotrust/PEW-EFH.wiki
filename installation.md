@@ -355,7 +355,7 @@ Then do the following steps (scripted borrowing heavily from ZackadDev [here](ht
 ```
 sudo apt-get install spawn-fcgi
 sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.init /etc/init.d/mapserv
-sudo vp /usr/local/apps/PEW-EFH/deploy/mapserv.service /etc/systemd/system/mapserv.service
+sudo cp /usr/local/apps/PEW-EFH/deploy/mapserv.service /etc/systemd/system/mapserv.service
 sudo chmod +x /etc/init.d/mapserv
 sudo /etc/init.d/mapserv start
 ```
@@ -373,14 +373,6 @@ Add the generic mapfile:
 ```
 sudo mkdir /mapfiles
 sudo cp /usr/local/apps/PEW-EFH/deploy/generic.map /mapfiles/generic.map
-```
-Make sure MapServer starts on boot:
-```
-sudo vim /etc/rc.local
-```
-add a line like:
-```
-/etc/init.d/mapserv start
 ```
 
 Then reboot, or run the following to test your results:
