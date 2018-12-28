@@ -15,9 +15,9 @@ sudo apt-get upgrade
   * python-dev
   * python-pip
   * python-virtualenv
-  * postgresql-9.3
-  * postgresql-9.3-postgis-2.1
-  * postgresql-server-dev-9.3
+  * postgresql-10
+  * postgresql-10-postgis-2.5
+  * postgresql-server-dev-10
   * gdal-bin
   * libgdal-dev
 ```
