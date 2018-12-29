@@ -273,6 +273,7 @@ sudo cp /usr/local/apps/PEW-EFH/deploy/rc.local.template /etc/rc.local
 * `sudo chmod 777 /usr/local/apps/PEW-EFH/mp/logs/main.log` <- TODO: make this not necessary
 * `sudo chmod 664 /usr/local/apps/PEW-EFH/mp/logs/main_debug.log`
 * `sudo chgrp www-data /usr/local/apps/PEW-EFH/mp/logs/main_debug.log`
+* `sudo chgrp www-data /usr/local/apps/PEW-EFH/mediaroot/csvs/`
 * `sudo reboot 0`
 * In a few minutes, test your URL in a browser to see that everything came up as expected
 * Note: This will not work on Vagrant if you are using shared folders to load your tool - rc.local runs before those finish syncing. To test what will happen in deployment, feel free to run /etc/rc.local as root.
